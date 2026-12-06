@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Marketplace: limit category and search rows to six existing catalog entries; remove generated filler listings.
+- [ ] Marketplace: replace sample homepage listings with Software Vala's genuine paid products (waiting for the verified catalog upload).
 - [x] Super Admin switch: wrong license/backup key blocks login (error shown)
 - [x] Super Admin switch: correct keys unlock, switch to Author dashboard works
 - [x] All 11 Star dashboards open via sidebar and via Super Admin dropdown

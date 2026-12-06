@@ -3377,6 +3377,10 @@ const Index = () => {
     return allDemos.filter(d => d.masterCategory === category).length;
   };
 
+  const activeRowDemos = activeCategory === "All"
+    ? []
+    : (buildRow(activeCategory, filteredDemos) as Demo[]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a1628] via-[#0d1e36] to-[#0a1628]">
       {/* Premium Header */}
@@ -3464,8 +3468,8 @@ const Index = () => {
               );
             })
           ) : (
-            <CategoryRow title={activeCategory} count={filteredDemos.length}>
-              {(buildRow(activeCategory, filteredDemos) as Demo[]).map((demo, index) => (
+            <CategoryRow title={activeCategory} count={activeRowDemos.length}>
+              {activeRowDemos.map((demo, index) => (
                 <div key={demo.id} className="w-[300px] flex-none snap-start sm:w-[330px]">
                   <DemoCard
                     demo={demo}
