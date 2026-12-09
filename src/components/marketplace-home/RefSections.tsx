@@ -11,7 +11,7 @@ import { LIFETIME_PRICE, SITE_STATS } from "@/lib/site-content/constants";
 import { listPublishedFaqs } from "@/lib/site-content/faq";
 import { embedUrl, listPublishedVideos } from "@/lib/site-content/videos";
 
-const sectionTitle = (title: string, showManagerLink?: boolean, subtitle?: string) => (
+const sectionTitle = (title: string, href?: string, subtitle?: string) => (
   <div className="mb-5 flex items-end justify-between px-6">
     <div>
       <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight text-white lg:text-2xl">
@@ -20,10 +20,16 @@ const sectionTitle = (title: string, showManagerLink?: boolean, subtitle?: strin
       </h2>
       {subtitle && <p className="mt-1 pl-4 text-xs text-white/60">{subtitle}</p>}
     </div>
-    {showManagerLink && (
-      <Link to="/m/$module" params={{ module: "marketplace_manager" }} className="group flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200">
-        View all <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-      </Link>
+    {href && (
+      href === "#All" || href === "/marketplace-manager" ? (
+        <Link to="/m/$module" params={{ module: "marketplace_manager" }} className="group flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200">
+          View all <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      ) : (
+        <a href={href} className="group flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200">
+          View all <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </a>
+      )
     )}
   </div>
 );
@@ -40,7 +46,7 @@ const INDUSTRIES = [
 
 export const IndustryGrid = () => (
   <section className="pt-2 pb-6">
-    {sectionTitle("Shop by Industry", true, "Pre-built suites for every sector")}
+    {sectionTitle("Shop by Industry", "#All", "Pre-built suites for every sector")}
     <div className="grid grid-cols-2 gap-4 px-6 sm:grid-cols-3 lg:grid-cols-6">
       {INDUSTRIES.map((i) => (
         <Link key={i.name} to="/m/$module" params={{ module: "marketplace_manager" }} className={`group relative overflow-hidden rounded-xl border border-white/[0.07] bg-gradient-to-br ${i.color} p-4 transition-all hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-[0_18px_40px_-18px_rgba(34,211,238,0.5)]`}>
