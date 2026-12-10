@@ -125,18 +125,18 @@ const CategorySlider = () => {
 
   return (
     <section
-      className="relative py-3 bg-gradient-to-b from-[#0a1628] via-[#0d1e36]/70 to-transparent"
+      className="relative py-1 bg-gradient-to-b from-[#0a1628] via-[#0d1e36]/70 to-transparent"
       onMouseEnter={() => { pausedRef.current = true; }}
       onMouseLeave={() => { pausedRef.current = false; }}
     >
       <div className="max-w-7xl mx-auto px-4 relative">
         <div className="pointer-events-none absolute inset-y-0 left-4 z-10 w-16 bg-gradient-to-r from-[#0a1628] to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-4 z-10 w-16 bg-gradient-to-l from-[#0a1628] to-transparent" />
-        <button data-no-3d onClick={() => nudge(-1)} aria-label="Scroll left" className="sv-icon-btn absolute left-2 top-1/2 -translate-y-1/2 z-20 !h-10 !w-10">
-          <ChevronLeft className="w-5 h-5 text-white" />
+        <button data-no-3d onClick={() => nudge(-1)} aria-label="Scroll left" className="sv-icon-btn absolute left-2 top-1/2 -translate-y-1/2 z-20 !h-8 !w-8">
+          <ChevronLeft className="w-4 h-4 text-white" />
         </button>
-        <button data-no-3d onClick={() => nudge(1)} aria-label="Scroll right" className="sv-icon-btn absolute right-2 top-1/2 -translate-y-1/2 z-20 !h-10 !w-10">
-          <ChevronRight className="w-5 h-5 text-white" />
+        <button data-no-3d onClick={() => nudge(1)} aria-label="Scroll right" className="sv-icon-btn absolute right-2 top-1/2 -translate-y-1/2 z-20 !h-8 !w-8">
+          <ChevronRight className="w-4 h-4 text-white" />
         </button>
 
         <div
@@ -145,7 +145,7 @@ const CategorySlider = () => {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="overflow-hidden px-10 py-3 cursor-grab active:cursor-grabbing select-none touch-pan-y"
+          className="overflow-hidden px-10 py-1.5 cursor-grab active:cursor-grabbing select-none touch-pan-y"
         >
           <div
             ref={trackRef}
@@ -161,11 +161,11 @@ const CategorySlider = () => {
                 params={{ module: "marketplace_manager" }}
                 onClick={(e) => { if (movedRef.current) e.preventDefault(); }}
                 draggable={false}
-                className={`group relative flex-shrink-0 flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-br ${cat.color} text-white text-sm font-bold whitespace-nowrap saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-3px_0_rgba(0,0,0,0.35),0_4px_0_rgba(0,0,0,0.45),0_14px_26px_-10px_rgba(0,0,0,0.9)] border border-white/30 active:translate-y-0.5 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1`}
+                className={`group relative flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-br ${cat.color} text-white text-xs font-bold whitespace-nowrap saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-3px_0_rgba(0,0,0,0.35),0_4px_0_rgba(0,0,0,0.45),0_14px_26px_-10px_rgba(0,0,0,0.9)] border border-white/30 active:translate-y-0.5 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1`}
               >
-                <span className="absolute inset-0 rounded-2xl bg-gradient-to-t from-transparent via-white/10 to-white/30 pointer-events-none" />
-                <span className="relative flex items-center justify-center w-7 h-7 rounded-lg bg-white/25 backdrop-blur-sm shadow-inner border border-white/30">
-                  <Icon className="w-4 h-4 drop-shadow-lg" />
+                <span className="absolute inset-0 rounded-xl bg-gradient-to-t from-transparent via-white/10 to-white/30 pointer-events-none" />
+                <span className="relative flex items-center justify-center w-6 h-6 rounded-md bg-white/25 backdrop-blur-sm shadow-inner border border-white/30">
+                  <Icon className="w-3.5 h-3.5 drop-shadow-lg" />
                 </span>
                 <span className="relative drop-shadow">{cat.name}</span>
               </Link>

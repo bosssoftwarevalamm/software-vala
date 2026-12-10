@@ -26,7 +26,7 @@ import FeatureStrip from "@/components/marketplace-home/FeatureStrip";
 import CategorySlider from "@/components/marketplace-home/CategorySlider";
 import UtilityStrip from "@/components/marketplace-home/UtilityStrip";
 import {
-  IndustryGrid, AIZone, SuccessStories, AwardsRow, LiveActivity,
+  AIZone, SuccessStories, AwardsRow, LiveActivity,
   ValaTV, Academy as ValaAcademy, PartnerEcosystem, FaqSection, EnterpriseCTA,
 } from "@/components/marketplace-home/RefSections";
 import { extraDemos, allMasterCategories55 } from "@/data/extraDemos";
@@ -3409,10 +3409,6 @@ const Index = () => {
 
 
       <HeroCarousel />
-
-      {/* Industry Grid */}
-      <div className="max-w-7xl mx-auto"><IndustryGrid /></div>
-
 
       {/* Category Slider (auto-scroll) */}
       <CategorySlider />
